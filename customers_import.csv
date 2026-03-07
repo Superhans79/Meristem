@@ -1,0 +1,13 @@
+email,first_name,last_name,created_on,has_account,accepts_marketing,tags,mailing_lists,member_areas
+contact@meristemtreecare.co.uk,Dave,Dave,"September 30, 2025 at 8:42:50 PM BST",N,y,FOLLOW,,
+sgreets3@gmail.com,,,"August 27, 2025 at 11:57:46 AM BST",Y,y,NO,,
+alice.johnson@example.com,Alice,Johnson,"January 15, 2026 at 2:30:10 PM BST",Y,y,NEW,Newsletter,MemberA
+bob.smith@example.com,Bob,Smith,"February 01, 2026 at 10:05:00 AM BST",N,n,INACTIVE,Newsletter,
+carla.green@example.com,Carla,Green,"November 12, 2025 at 4:22:05 PM BST",Y,y,VIP,Newsletter,Premium
+daniel.lee@example.com,Daniel,Lee,"December 05, 2025 at 11:11:11 AM BST",Y,n,FOLLOW,,
+emma.wong@example.com,Emma,Wong,"October 03, 2025 at 8:00:00 AM BST",N,y,PARTNER,,
+frank.kim@example.com,Frank,Kim,"September 10, 2025 at 3:45:30 PM BST",Y,y,NEW,Newsletter,
+grace.owen@example.com,Grace,Owen,"August 22, 2025 at 7:12:00 PM BST",Y,n,,MailingList1,
+harry.brown@example.com,Harry,Brown,"July 14, 2025 at 1:00:00 PM BST",N,y,NO,,
+isabella.ross@example.com,Isabella,Ross,"June 30, 2025 at 6:18:20 PM BST",Y,y,LOYAL,Newsletter,Premium
+jack.taylor@example.com,Jack,Taylor,"May 05, 2025 at 9:00:00 AM BST",N,n,,, 

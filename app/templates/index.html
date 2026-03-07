@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meristem CRM</title>
+
+<style>
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --bg: #f9fafb;
+    --border: rgba(0,0,0,0.06);
+    --text: #111827;
+    --muted: #6b7280;
+  }
+
+  body {
+    margin: 0;
+    padding: 40px;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f9fafb);
+    color: var(--text);
+  }
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    margin-bottom: 30px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .button-bar {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button {
+    background: var(--primary);
+    color: white;
+  }
+
+  button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(99,102,241,0.3);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+  }
+
+  th {
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    background: white;
+  }
+
+  td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover {
+    background: rgba(99,102,241,0.04);
+  }
+
+  tr.overdue {
+    background-color: #ffe5e5;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .badge-call {
+    background: #e0e7ff;
+    color: #4338ca;
+  }
+
+  .badge-email {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .badge-other {
+    background: #f3f4f6;
+    color: #374151;
+  }
+  .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.logo img {
+  height: 40px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>🌿 Meristem</h1>
+    <div class="subtitle">Lightweight CRM for managing customers and follow-ups</div>
+  </div>
+
+  <div class="logo">
+    <img src="/static/logo.png" alt="Meristem Logo" />
+  </div>
+</div>
+
+
+  <div class="button-bar">
+    <button onclick="loadCustomers()">Customers</button>
+    <button onclick="loadFollowUps()">Follow Ups</button>
+    <button onclick="loadCustomersNoJobs()">Customers With No Jobs</button>
+  </div>
+
+  <table border="1" id="resultsTable">
+    <tr>
+      <th>Results will appear here</th>
+    </tr>
+  </table>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
