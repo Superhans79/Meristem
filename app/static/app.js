@@ -2,12 +2,15 @@
 // LOAD FUNCTIONS
 // =======================
 
+// =======================
+// LOAD FUNCTIONS
+// =======================
+
 async function loadCustomersNoJobs() {
   const res = await fetch("/api/customers/no-jobs");
   const data = await res.json();
   renderCustomers(data);
 }
-
 
 async function loadCustomers() {
   const res = await fetch("/api/customers");
@@ -15,11 +18,66 @@ async function loadCustomers() {
   renderCustomers(data);
 }
 
+window.loadJobs = async function() {
+  const res = await fetch("/api/jobs");
+  const data = await res.json();
+  renderJobs(data);
+}
 
 async function loadFollowUps() {
   const res = await fetch("/api/customers/follow-ups");
   const data = await res.json();
   renderFollowUps(data);
+}
+
+window.openJobModal = async function() {
+
+  await loadCustomerDropdown();
+
+  document.getElementById("jobModal").style.display = "flex";
+
+}
+
+window.closeJobModal = function() {
+
+  document.getElementById("jobModal").style.display = "none";
+
+}
+
+window.openCustomerModal = function() {
+
+  document.getElementById("customerModal").style.display = "flex";
+
+}
+
+window.closeCustomerModal = function() {
+
+  document.getElementById("customerModal").style.display = "none";
+
+}
+
+window.openEnquiryModal = async function() {
+
+  document.getElementById("enquiryModal").style.display = "flex"
+
+  const res = await fetch("/api/customers")
+  const customers = await res.json()
+
+  const select = document.getElementById("existing_customer")
+
+  select.innerHTML = '<option value="">-- New Customer --</option>'
+
+  customers.forEach(c => {
+
+    const option = document.createElement("option")
+
+    option.value = c.id
+    option.textContent = c.first_name + " " + c.last_name
+
+    select.appendChild(option)
+
+  })
+
 }
 
 // =======================
@@ -86,6 +144,32 @@ function renderFollowUps(followUps) {
   });
 }
 
+function renderJobs(jobs) {
+  const table = document.getElementById("resultsTable");
+
+  table.innerHTML = `
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Job</th>
+      <th>Status</th>
+    </tr>
+  `;
+
+  jobs.forEach(j => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${j.job_id ?? ""}</td>
+      <td>${j.customer_id ?? ""}</td>
+      <td>${j.job_name ?? ""}</td>
+      <td>${j.status ?? ""}</td>
+    `;
+
+    table.appendChild(row);
+  });
+}
+
 // ddd
 
 function getBadge(type) {
@@ -102,6 +186,31 @@ function getBadge(type) {
   return `<span class="badge badge-other">${type}</span>`;
 }
 
+// =======================
+// load customer drop down
+// =======================
+
+async function loadCustomerDropdown() {
+
+  const res = await fetch("/api/customers");
+  const customers = await res.json();
+
+  const select = document.getElementById("job_customer_id");
+
+  select.innerHTML = "";
+
+  customers.forEach(c => {
+
+    const option = document.createElement("option");
+
+    option.value = c.customer_id;
+    option.textContent = `${c.first_name} ${c.last_name}`;
+
+    select.appendChild(option);
+
+  });
+
+}
 
 // =======================
 // ACTIONS
@@ -115,3 +224,114 @@ async function completeFollowUp(followUpId) {
   // Reload follow-ups after update
   loadFollowUps();
 }
+
+// =======================
+// Job Form Details
+// =======================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const form = document.getElementById("jobForm");
+
+  if (!form) return;
+
+  form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const job = {
+
+      customer_id: document.getElementById("job_customer_id").value,
+      job_name: document.getElementById("job_name").value,
+      description: document.getElementById("job_description").value,
+      status: document.getElementById("job_status").value
+
+    };
+
+    await fetch("/api/jobs", {
+
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(job)
+
+    });
+
+    closeJobModal();
+    loadJobs();
+
+  });
+
+});
+
+// =======================
+// Add Customer Form Details
+// =======================
+document.addEventListener("DOMContentLoaded", function() {
+
+  const form = document.getElementById("customerForm");
+
+  if (!form) return;
+
+  form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const customer = {
+
+      first_name: document.getElementById("customer_first_name").value,
+      last_name: document.getElementById("customer_last_name").value,
+      email: document.getElementById("customer_email").value,
+      has_account: document.getElementById("customer_has_account").value === "true"
+
+    };
+
+    await fetch("/api/customers", {
+
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(customer)
+
+    });
+
+    closeCustomerModal();
+    loadCustomers();
+
+  });
+
+});
+
+// =======================
+// Add Enquiry Form Details
+// =======================
+document.getElementById("enquiryForm").addEventListener("submit", async function(e){
+
+  e.preventDefault()
+
+  const payload = {
+
+    customer_id: document.getElementById("existing_customer").value,
+
+    first_name: document.getElementById("first_name").value,
+    last_name: document.getElementById("last_name").value,
+    email: document.getElementById("email").value,
+
+    job_name: document.getElementById("job_name").value,
+    status: document.getElementById("job_status").value
+
+  }
+
+  await fetch("/api/enquiry",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  })
+
+  closeEnquiryModal()
+
+  loadJobs()
+
+})

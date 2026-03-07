@@ -43,11 +43,54 @@ def customers_followups():
 # JOBS WITH CUSTOMER DATA
 # =========================
 @router.get("/jobs")
-def jobs_per_customer():
-    res = (
-        supabase.table("jobs")
-        .select("*, customers(*)")
-        .execute()
-    )
-    return res.data
+def get_jobs():
+    response = supabase.table("jobs").select(
+    "*, customers(first_name, last_name)"
+).execute()
+    return response.data
 
+@router.post("/jobs")
+def create_job(job: dict):
+    response = supabase.table("jobs").insert(job).execute()
+    return response.data
+
+# =========================
+# CUSTOMER ADD FORM
+# =========================
+
+@router.post("/customers")
+def create_customer(customer: dict):
+
+    response = supabase.table("customers").insert(customer).execute()
+
+    return response.data
+
+# =========================
+# ENQUIRY FORM
+# =========================
+
+@router.post("/enquiry")
+def create_enquiry(data: dict):
+
+    customer_id = data.get("customer_id")
+
+    if not customer_id:
+
+        customer = {
+            "first_name": data.get("first_name"),
+            "last_name": data.get("last_name"),
+            "email": data.get("email")
+        }
+
+        new_customer = supabase.table("customers").insert(customer).execute()
+        customer_id = new_customer.data[0]["customer_id"]
+
+    job = {
+        "customer_id": customer_id,
+        "job_name": data.get("job_name"),
+        "status": data.get("status")
+    }
+
+    response = supabase.table("jobs").insert(job).execute()
+
+    return response.data
