@@ -80,6 +80,7 @@ window.openEnquiryModal = async function() {
 
 }
 
+
 // =======================
 // RENDER TABLES
 // =======================
@@ -160,8 +161,8 @@ function renderJobs(jobs) {
     const row = document.createElement("tr");
 
     row.innerHTML = `
-      <td>${j.job_id ?? ""}</td>
-      <td>${j.customer_id ?? ""}</td>
+<td><a href="/static/job.html?id=${j.job_id}">${j.job_id ?? ""}</a></td>
+<td>${j.customers?.first_name ?? ""} ${j.customers?.last_name ?? ""}</td>
       <td>${j.job_name ?? ""}</td>
       <td>${j.status ?? ""}</td>
     `;
@@ -335,3 +336,60 @@ document.getElementById("enquiryForm").addEventListener("submit", async function
   loadJobs()
 
 })
+
+// =======================
+// NOtes Section
+// =======================
+async function loadNotes() {
+
+  const res = await fetch(`/api/jobs/${jobId}/notes`)
+  const notes = await res.json()
+
+  const container = document.getElementById("notesList")
+
+container.innerHTML = notes.map(n => `
+  <div class="card">
+    <small>${new Date(n.created_at).toLocaleString()}</small>
+    <p>${n.note_text}</p>
+    ${n.image_url ? `<img src="${n.image_url}" width="250">` : ""}
+  </div>
+`).join("")
+}
+
+async function addNote() {
+
+  const text = document.getElementById("noteInput").value
+
+  await fetch(`/api/jobs/${jobId}/notes`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ note_text: text })
+  })
+
+  document.getElementById("noteInput").value = ""
+
+  loadNotes()
+}
+
+async function addNote() {
+
+  const text = document.getElementById("noteText").value
+  const file = document.getElementById("noteImage").files[0]
+
+  const formData = new FormData()
+
+  formData.append("note_text", text)
+
+  if (file) {
+    formData.append("file", file)
+  }
+
+  await fetch(`/api/jobs/${jobId}/notes`, {
+    method: "POST",
+    body: formData
+  })
+
+  loadNotes()
+}
+
+loadNotes()
