@@ -20,24 +20,26 @@ async function loadJob() {
     job.description ?? "No description provided"
 }
 
-loadJob()
-
 async function addNote() {
 
   const text = document.getElementById("noteText").value
+  const file = document.getElementById("noteImage").files[0]
 
- const formData = new FormData()
+  const formData = new FormData()
 
-formData.append("note_text", text)
+  formData.append("note_text", text)
 
-if (file) {
-  formData.append("file", file)
-}
+  if (file) {
+    formData.append("file", file)
+  }
 
   await fetch(`/api/jobs/${jobId}/notes`, {
     method: "POST",
     body: formData
   })
+
+  document.getElementById("noteText").value = ""
+  document.getElementById("noteImage").value = ""
 
   loadNotes()
 }
@@ -58,3 +60,6 @@ async function loadNotes() {
     </div>
   `).join("")
 }
+
+loadJob()
+loadNotes()

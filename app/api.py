@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, UploadFile, File, Form
 from app.supabase_client import supabase
 
 router = APIRouter()
@@ -44,9 +44,12 @@ def customers_followups():
 # =========================
 @router.get("/jobs")
 def get_jobs():
-    response = supabase.table("jobs").select(
-    "*, customers(first_name, last_name)"
-).execute()
+    response = (
+        supabase.table("jobs")
+        .select("*, customers(first_name, last_name)")
+        .execute()
+    )
+
     return response.data
 
 @router.post("/jobs")
@@ -126,8 +129,6 @@ def get_notes(job_id: int):
 # =========================
 # post JOB notes
 # =========================
-
-from fastapi import UploadFile, File, Form
 
 @router.post("/jobs/{job_id}/notes")
 async def add_note(
