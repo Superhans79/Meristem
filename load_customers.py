@@ -1,11 +1,17 @@
 import csv
+import os
 from supabase import create_client
+from dotenv import load_dotenv
 
-url = "https://rqodpuizvreiwmtqvphe.supabase.co"
-key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxb2RwdWl6dnJlaXdtdHF2cGhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMzYyMDksImV4cCI6MjA4NzcxMjIwOX0.LJuO1t9td8rjrPNgzzZajT-AWXLHfOtN0qcd3pkHeeI"
+load_dotenv()
 
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
-supabase = create_client(url, key)
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise ValueError("Supabase credentials not set in .env")
+
+supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 with open("customers_import.csv", newline="", encoding="utf-8") as csvfile:
     reader = csv.DictReader(csvfile)

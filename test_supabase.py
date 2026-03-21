@@ -1,7 +1,14 @@
+import os
 from supabase import create_client
+from dotenv import load_dotenv
 
-SUPABASE_URL = "https://rqodpuizvreiwmtqvphe.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxb2RwdWl6dnJlaXdtdHF2cGhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIxMzYyMDksImV4cCI6MjA4NzcxMjIwOX0.LJuO1t9td8rjrPNgzzZajT-AWXLHfOtN0qcd3pkHeeI"
+load_dotenv()
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise ValueError("Supabase credentials not set in .env")
 
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
